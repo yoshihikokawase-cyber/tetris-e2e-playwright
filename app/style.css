@@ -1,0 +1,203 @@
+/* ============================================================
+   基本レイアウト
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a1a;
+    color: #eeeeee;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* ゲーム全体のラッパー */
+#game-wrapper {
+    display: flex;
+    gap: 20px;
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   キャンバスコンテナ（オーバーレイの基点）
+   ============================================================ */
+
+#canvas-container {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+}
+
+/* メイン盤面 */
+#board {
+    background-color: #0f0f0f;
+    border: 2px solid #444;
+    display: block;
+}
+
+/* NEXTピースプレビュー */
+#next-canvas {
+    background-color: transparent;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   HTML オーバーレイ（READY / PAUSED / GAMEOVER）
+   ============================================================ */
+
+#overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+}
+
+#overlay.hidden {
+    display: none;
+}
+
+#overlay-title {
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+#overlay-message {
+    font-size: 13px;
+    color: #aaaaaa;
+    letter-spacing: 1px;
+}
+
+/* ============================================================
+   右側情報パネル
+   ============================================================ */
+
+#info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 160px;
+}
+
+/* 各情報ボックス */
+.box {
+    background-color: #1f1f1f;
+    border: 1px solid #444;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* ラベル（NEXT / STATUS / SCORE / LEVEL / LINES） */
+.label {
+    display: block;
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+/* 数値・テキスト値 */
+.value {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* STATUS は別色 */
+.status-value {
+    font-size: 14px;
+    color: #FFA500;
+    letter-spacing: 1px;
+}
+
+/* LEVEL + LINES を横並びにする行 */
+.box-row {
+    display: flex;
+    gap: 8px;
+}
+
+.box-row .box {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ============================================================
+   コントロールボタン
+   ============================================================ */
+
+#buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+#buttons button {
+    background: #333;
+    color: #eee;
+    border: 1px solid #555;
+    padding: 8px 0;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    width: 100%;
+}
+
+#buttons button:hover:not(:disabled) {
+    background: #4CAF50;
+    color: #fff;
+    border-color: #4CAF50;
+}
+
+#buttons button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   操作説明
+   ============================================================ */
+
+.controls {
+    margin-top: auto;
+    font-size: 11px;
+    color: #888;
+    line-height: 1.9;
+    text-align: left;
+    padding-top: 10px;
+    border-top: 1px dashed #555;
+}
+
+/* キーキャップ風ラベル */
+.key {
+    display: inline-block;
+    background: #444;
+    color: #fff;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-right: 3px;
+    font-size: 10px;
+    font-weight: bold;
+}

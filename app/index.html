@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-wrapper">
+
+        <!-- メイン盤面 + HTML オーバーレイ -->
+        <div id="canvas-container">
+            <canvas id="board" width="300" height="600" data-testid="board"></canvas>
+            <!-- 状態別オーバーレイ（READY / PAUSED / GAMEOVER） -->
+            <div id="overlay" data-testid="overlay">
+                <div id="overlay-title"   data-testid="overlay-title"></div>
+                <div id="overlay-message" data-testid="overlay-message"></div>
+            </div>
+        </div>
+
+        <!-- 右側情報パネル -->
+        <div id="info-panel">
+
+            <!-- 次ピースプレビュー -->
+            <div class="box">
+                <span class="label">NEXT</span>
+                <canvas id="next-canvas" width="80" height="80" data-testid="next-canvas"></canvas>
+            </div>
+
+            <!-- ステータス -->
+            <div class="box">
+                <span class="label">STATUS</span>
+                <span id="statusText" class="value status-value" data-testid="status-text">READY</span>
+            </div>
+
+            <!-- スコア -->
+            <div class="box">
+                <span class="label">SCORE</span>
+                <span id="scoreText" class="value" data-testid="score-text">0</span>
+            </div>
+
+            <!-- レベル + ライン（横並び） -->
+            <div class="box-row">
+                <div class="box">
+                    <span class="label">LEVEL</span>
+                    <span id="levelText" class="value" data-testid="level-text">1</span>
+                </div>
+                <div class="box">
+                    <span class="label">LINES</span>
+                    <span id="linesText" class="value" data-testid="lines-text">0</span>
+                </div>
+            </div>
+
+            <!-- コントロールボタン -->
+            <div id="buttons">
+                <button id="startBtn"   data-testid="start-btn">START</button>
+                <button id="pauseBtn"   data-testid="pause-btn"   disabled>PAUSE</button>
+                <button id="restartBtn" data-testid="restart-btn" disabled>RESTART</button>
+            </div>
+
+            <!-- 操作説明 -->
+            <div class="controls">
+                <div><span class="key">←→</span> 移動</div>
+                <div><span class="key">↑</span> 回転</div>
+                <div><span class="key">↓</span> ソフトドロップ</div>
+                <div><span class="key">Space</span> ハードドロップ</div>
+                <div><span class="key">P</span> ポーズ</div>
+                <div><span class="key">Enter</span> スタート / リスタート</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
